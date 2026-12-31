@@ -507,7 +507,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
       <span class="hint-ico" aria-hidden="true">
         <svg class="icon" viewBox="0 0 24 24"><path d="M8.5 12.5V5.8a1.4 1.4 0 0 1 2.8 0v5.2m0-6.2a1.4 1.4 0 0 1 2.8 0V11m0-5.2a1.4 1.4 0 0 1 2.8 0V11.4m0-2.6a1.4 1.4 0 0 1 2.8 0v5.4c0 4.1-2.6 6.8-6.7 6.8-3 0-4.8-1.2-6.3-3.5L4.9 15c-.7-1 .2-2.2 1.4-1.9l2.2.7"/></svg>
       </span>
-      <p><b>카메라가 꺼져 있어요.</b> 줄 모드에서 하단 <b>A 고정 / B 고정</b> 버튼으로 끝점을 독립적으로 고정할 수 있어요. 고정되지 않은 끝점은 드래그하거나 카메라 검지(집게손)로 움직여 음을 조절하고, 고정된 상태에서 줄을 스치거나 클릭하면 기타처럼 소리가 나요.</p>
+      <p><b>카메라가 꺼져 있어요.</b> 끝점(<b>A·B</b>)을 <b>두 번 연속 클릭/탭</b>하면 고정·해제됩니다. 두 번 클릭하는 동안에는 줄 길이가 변하지 않으며, 길게 눌러 드래그하거나 카메라 <b>검지(집게손)</b>로 움직여 음(반음계)을 조절하세요. <b>+ 줄 추가</b>로 여러 줄을 연주할 수 있어요.</p>
     </div>
 
     <!-- ---------- Air String ---------- -->
@@ -515,13 +515,13 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
       <div id="stringTouch" aria-label="공중 줄 터치 연주 영역"></div>
       <div class="dock" id="stringDock">
         <span id="stringReadout" class="string-readout" aria-live="off">—</span>
-        <div class="seg" role="group" aria-label="끝점 고정">
-          <button type="button" class="seg-btn pin-btn" id="pinABtn" data-pin="a" aria-pressed="false" title="A 끝점 고정/해제">A 고정</button>
-          <button type="button" class="seg-btn pin-btn" id="pinBBtn" data-pin="b" aria-pressed="false" title="B 끝점 고정/해제">B 고정</button>
+        <div class="seg" role="group" aria-label="줄 관리">
+          <button type="button" class="seg-btn" id="addStringBtn" title="새 줄 추가">+ 줄 추가</button>
+          <button type="button" class="seg-btn" id="removeStringBtn" title="선택된 줄 삭제" disabled>줄 삭제</button>
         </div>
         <div class="seg" role="group" aria-label="스케일 스냅">
-          <button type="button" class="seg-btn scale-btn" data-scale="chromatic" aria-pressed="false">Chromatic</button>
-          <button type="button" class="seg-btn scale-btn" data-scale="pentatonic" aria-pressed="true">Pentatonic</button>
+          <button type="button" class="seg-btn scale-btn" data-scale="chromatic" aria-pressed="true">Chromatic</button>
+          <button type="button" class="seg-btn scale-btn" data-scale="pentatonic" aria-pressed="false">Pentatonic</button>
           <button type="button" class="seg-btn scale-btn" data-scale="major" aria-pressed="false">Major</button>
           <button type="button" class="seg-btn scale-btn" data-scale="free" aria-pressed="false">Free</button>
         </div>
@@ -651,7 +651,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
       <div class="mon-row"><span>현재 코드</span><b id="monChord">—</b></div>
       <div class="mon-row"><span>최근 연주</span><b id="monLast">—</b></div>
     </div>
-    <p class="mon-legend">A·B 해제 → 검지로 끝점 이동/음 조절 · 고정 → 손을 스쳐 기타처럼 연주</p>
+    <p class="mon-legend">끝점 두 번 클릭/탭 · 검지 누르는 제스처 → 자동 고정/해제 · 고정 시 손을 스쳐 기타처럼 연주</p>
   </aside>
 
   <div id="notice" role="alert" hidden data-kind="error">
@@ -686,8 +686,8 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
         <div class="set-field">
           <span class="set-label-static">스케일 스냅</span>
           <div class="seg preset-seg">
-            <button type="button" class="seg-btn scale-btn" data-scale="chromatic" aria-pressed="false">Chromatic</button>
-            <button type="button" class="seg-btn scale-btn" data-scale="pentatonic" aria-pressed="true">Pentatonic</button>
+            <button type="button" class="seg-btn scale-btn" data-scale="chromatic" aria-pressed="true">Chromatic</button>
+            <button type="button" class="seg-btn scale-btn" data-scale="pentatonic" aria-pressed="false">Pentatonic</button>
             <button type="button" class="seg-btn scale-btn" data-scale="major" aria-pressed="false">Major</button>
             <button type="button" class="seg-btn scale-btn" data-scale="free" aria-pressed="false">Free</button>
           </div>
@@ -731,10 +731,10 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
       <section class="set-group">
         <h4>제스처 가이드</h4>
         <ul class="guide">
-          <li><b>끝점 고정(A/B)</b> 하단 독의 <b>A 고정</b>, <b>B 고정</b> 버튼으로 양 끝점을 독립적으로 고정하거나 풀 수 있어요.</li>
-          <li><b>음 조절(해제 상태)</b> 고정되지 않은 끝점은 손의 <b>검지(집게손)</b>와 가까운 쪽이 손가락을 따라 이동하며 음높이를 바꿉니다.</li>
-          <li><b>기타 튕기기(고정 상태)</b> 끝점이 고정된 상태에서 손을 움직여 줄을 지나가거나 스치면 기타처럼 소리가 납니다.</li>
-          <li><b>터치·키보드</b> 줄을 클릭·스와이프하거나 PC에서 <b>Space</b> 키로도 튕길 수 있어요.</li>
+          <li><b>끝점 고정(더블클릭/탭)</b> 끝점 <b>A</b>나 <b>B</b>를 두 번 연속 클릭/탭하면 고정·해제됩니다. 클릭 중에는 줄 길이가 변하지 않고, 꾹 눌러 드래그할 때만 변합니다.</li>
+          <li><b>자동 고정(검지 제스처)</b> 카메라 모드에서 검지를 끊듯 빠르게 굽히거나 아래로 누르면 가까운 끝점이 자동으로 고정·해제됩니다.</li>
+          <li><b>줄 추가/삭제</b> 하단 <b>+ 줄 추가</b> 버튼으로 여러 줄을 배치해 기타처럼 스치며 화음을 연주할 수 있습니다.</li>
+          <li><b>반음계(Chromatic)</b> 60~340px의 촘촘한 범위로 조금만 벌려도 반음(C♯, D♯ 등) 단위로 음이 바로 변합니다.</li>
         </ul>
       </section>
     </div>
@@ -808,10 +808,13 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
     keyMap: { piano: { a:0,w:1,s:2,e:3,d:4,f:5,t:6,g:7,y:8,h:9,u:10,j:11,k:12 }, drums: { q:'crash',w:'hihat',e:'ride',r:'tom',a:'snare',s:'kick' } },
     groove: { kick: { 0:0.95,8:0.82,10:0.68 }, snare: { 4:0.78,12:0.86 }, hat: { 0:0.56,2:0.40,4:0.50,6:0.42,8:0.56,10:0.40,12:0.50,14:0.46 } },
     string: {
-      lenMin: 80, lenMax: 720, minMidi: 48, maxMidi: 84,
-      flickMinSpeed: 260, // lowered threshold so guitar-like swipes pluck smoothly
+      lenMin: 60, lenMax: 340, minMidi: 48, maxMidi: 84,
+      flickMinSpeed: 240,
       snapMinSpeed: 1250,
       pluckCooldownMs: 120,
+      doubleTapMs: 320,
+      dragStartPx: 10,
+      autoPinCooldownMs: 650,
       pinchOn: 0.55, pinchOff: 0.30, bendPinch: 0.42,
       stringHitRadius: 38, anchorGrabRadius: 42,
       maxLogLines: 28, logStatusMs: 280,
@@ -876,9 +879,8 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
     sensitivity: CONFIG.sensitivity.default, cooldown: CONFIG.cooldown.default,
     masterVolume: CONFIG.masterVolume, bpm: CONFIG.bpm.default,
     metronome: false, groove: false, cameraOn: false, cameraBusy: false, settingsOpen: false,
-    stringScale: 'pentatonic', stringPlayMode: 'pluck', stringTimbre: 'nylon',
+    stringScale: 'chromatic', stringPlayMode: 'pluck', stringTimbre: 'nylon',
     skeletonStyle: 'classic', liveLog: true,
-    stringPinA: false, stringPinB: false,
   };
 
   const els = {};
@@ -886,7 +888,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
   const viewMap = { vw: 1280, vh: 720, ox: 0, oy: 0, dw: 0, dh: 0 };
 
   function cacheEls() {
-    ['app','stage','stageBg','cam','scrim','fxCanvas','stageHint','pianoView','pianoDock','keyboard','sustainBtn','drumView','pads','stringView','stringDock','stringTouch','stringReadout','pinABtn','pinBBtn','skelStyleBtn','skelStyleText','liveLogBtn','liveLog','liveLogLines','liveLogSwitch','hud','topbar','tabString','tabPiano','tabDrums','camBtn','camBtnText','camSwapBtn','camSwapText','mirrorBtn','monitorBtn','settingsBtn','subbar','trackChip','trackText','metroBtn','bpmDown','bpmUp','bpmValue','beatDots','grooveBtn','recBtn','recBtnText','playBtn','playBtnText','clearBtn','recStatus','harmony','harmonyChord','harmonyNotes','monitor','monitorClose','monHands','monExpr','monExprBar','monChord','monLast','notice','noticeTitle','noticeMsg','noticeClose','settingsBackdrop','settings','settingsClose','sensRange','sensOut','coolRange','coolOut','skelSwitch','monitorSwitch','mirrorSwitch','masterRange','masterOut','bpmRange','bpmOut','titleScreen','btnStartCamera','btnStartTouch','titleEnvNote'].forEach(id => els[id] = $(id));
+    ['app','stage','stageBg','cam','scrim','fxCanvas','stageHint','pianoView','pianoDock','keyboard','sustainBtn','drumView','pads','stringView','stringDock','stringTouch','stringReadout','addStringBtn','removeStringBtn','skelStyleBtn','skelStyleText','liveLogBtn','liveLog','liveLogLines','liveLogSwitch','hud','topbar','tabString','tabPiano','tabDrums','camBtn','camBtnText','camSwapBtn','camSwapText','mirrorBtn','monitorBtn','settingsBtn','subbar','trackChip','trackText','metroBtn','bpmDown','bpmUp','bpmValue','beatDots','grooveBtn','recBtn','recBtnText','playBtn','playBtnText','clearBtn','recStatus','harmony','harmonyChord','harmonyNotes','monitor','monitorClose','monHands','monExpr','monExprBar','monChord','monLast','notice','noticeTitle','noticeMsg','noticeClose','settingsBackdrop','settings','settingsClose','sensRange','sensOut','coolRange','coolOut','skelSwitch','monitorSwitch','mirrorSwitch','masterRange','masterOut','bpmRange','bpmOut','titleScreen','btnStartCamera','btnStartTouch','titleEnvNote'].forEach(id => els[id] = $(id));
     els.canvas = els.fxCanvas;
   }
 
@@ -1072,9 +1074,32 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
       showNotice('카메라를 지원하지 않아요', 'HTTPS 또는 localhost 환경의 최신 브라우저에서 열어 주세요.', 'error'); return;
     }
     state.cameraBusy = true; updateCameraUI(); setTrackChip('busy', '카메라 준비 중…');
+    const idealW = deviceIsMobile() ? 640 : 960;
+    const idealH = deviceIsMobile() ? 480 : 540;
+    const constraintsList = state.facing === 'user'
+      ? [
+          { audio: false, video: { facingMode: { exact: 'user' }, width: { ideal: idealW }, height: { ideal: idealH } } },
+          { audio: false, video: { facingMode: 'user', width: { ideal: idealW }, height: { ideal: idealH } } },
+          { audio: false, video: true },
+        ]
+      : [
+          { audio: false, video: { facingMode: { exact: 'environment' }, width: { ideal: idealW }, height: { ideal: idealH } } },
+          { audio: false, video: { facingMode: 'environment', width: { ideal: idealW }, height: { ideal: idealH } } },
+          { audio: false, video: true },
+        ];
+    let stream = null, lastErr = null;
+    for (const c of constraintsList) {
+      try { stream = await navigator.mediaDevices.getUserMedia(c); break; }
+      catch (e) { lastErr = e; }
+    }
+    if (!stream) {
+      state.cameraBusy = false; state.cameraOn = false; document.body.dataset.camera = 'off'; updateCameraUI();
+      showNotice('카메라를 시작하지 못했어요', (lastErr && lastErr.message) || '권한을 확인해 주세요.', 'error');
+      return;
+    }
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: state.facing, width: { ideal: deviceIsMobile() ? 640 : 960 }, height: { ideal: deviceIsMobile() ? 480 : 540 } } });
-      tracker.stream = stream; els.cam.srcObject = stream; els.cam.classList.toggle('mirrored', !!state.mirror);
+      tracker.stream = stream; els.cam.srcObject = stream;
+      els.cam.classList.toggle('mirrored', !!state.mirror);
       await els.cam.play(); computeViewMap();
       state.cameraOn = true; document.body.dataset.camera = 'on';
       setTrackChip('busy', '손 인식 모델 준비 중…'); updateCameraUI();
@@ -1121,9 +1146,12 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
       rt.metrics.pinch01 = clamp(1 - (dist2(rt.pts[4], rt.pts[8]) / palmLen - 0.12) / 0.5, 0, 1);
       rt.metrics.expression = 1 - rt.metrics.pinch01;
       rt.metrics.lift = clamp(1 - raw.pts[0][1], 0, 1);
+      const prevCurls = rt.metrics.curls.slice();
       CONFIG.fingers.forEach((f, i) => {
         const a = raw.pts[f.mcp], b = raw.pts[f.pip], c = raw.pts[f.tip];
-        rt.metrics.curls[i] = clamp(angleBetween3([b[0]-a[0],b[1]-a[1],0], [c[0]-b[0],c[1]-b[1],0]) / 1.9, 0, 1);
+        const curl = clamp(angleBetween3([b[0]-a[0],b[1]-a[1],0], [c[0]-b[0],c[1]-b[1],0]) / 1.9, 0, 1);
+        rt.metrics.dCurls[i] = (curl - prevCurls[i]) / Math.max(0.01, dt);
+        rt.metrics.curls[i] = curl;
       });
       rt.metrics.openness = 1 - (rt.metrics.curls[1]+rt.metrics.curls[2]+rt.metrics.curls[3]+rt.metrics.curls[4])/4;
       rt.lastT = now; nextHands.push(rt);
@@ -1152,37 +1180,56 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
     if (state.mode === 'string') updateStringFromHands(nextHands, now);
   }
 
-  /* ---------- Air String State & Pin/Strum Logic ---------- */
-  const stringState = {
-    active: false, source: 'manual', a: { x: 0, y: 0 }, b: { x: 0, y: 0 },
-    manualInit: false, manualA: { x: 0, y: 0 }, manualB: { x: 0, y: 0 },
-    lengthPx: 0, rawMidi: 60, midi: 60, freq: 261.63, nearest: 60, cents: 0,
-    noteName: 'C4', displayName: 'C4', amp: 0, phase: 0, lastPluckT: -1e9, plucks: 0,
-    prevT: 0, lastFingerFlick: Object.create(null), readoutText: '',
-  };
+  /* ---------- Multi-String State & Double-Tap / Auto-Pin Logic ---------- */
+  let stringSeq = 1;
+  const strings = [];
+  let selectedStringIndex = 0;
+  let lastAutoPinT = -1e9;
+  const lastTapInfo = { stringIdx: -1, end: null, t: -1e9 };
   const stringPointers = new Map();
 
-  function ensureStringManualAnchors() {
+  function createStringObj(yRatio = 0.44, pinA = false, pinB = false) {
     const W = layout.W || window.innerWidth, H = layout.H || window.innerHeight;
-    if (!stringState.manualInit) {
-      stringState.manualA = { x: W * 0.27, y: H * 0.44 };
-      stringState.manualB = { x: W * 0.73, y: H * 0.44 };
-      stringState.manualInit = true;
-    }
-    clampStringManualAnchors();
+    const y = clamp(H * yRatio, (layout.hudH || 84) + 52, Math.max((layout.hudH || 84) + 80, H - 110));
+    const s = {
+      id: stringSeq++,
+      a: { x: W * 0.30, y }, b: { x: W * 0.70, y },
+      manualA: { x: W * 0.30, y }, manualB: { x: W * 0.70, y },
+      pinA, pinB,
+      lengthPx: 0, rawMidi: 60, midi: 60, freq: 261.63, nearest: 60, cents: 0,
+      noteName: 'C4', displayName: 'C4', amp: 0, phase: 0, lastPluckT: -1e9,
+      lastFingerFlick: Object.create(null), readoutText: '',
+    };
+    updateSingleStringPitch(s);
+    return s;
   }
-  function clampStringManualAnchors() {
+
+  function ensureStringsInit() {
+    if (strings.length === 0) strings.push(createStringObj(0.44, false, false));
+    clampAllStringAnchors();
+  }
+  function clampAllStringAnchors() {
     const W = layout.W || window.innerWidth, H = layout.H || window.innerHeight;
     const top = (layout.hudH || 84) + 34, bot = Math.max(top + 20, H - 88);
-    [stringState.manualA, stringState.manualB].forEach(p => { p.x = clamp(p.x, 26, Math.max(27, W - 26)); p.y = clamp(p.y, top, bot); });
+    strings.forEach(s => {
+      [s.manualA, s.manualB].forEach(p => { p.x = clamp(p.x, 26, Math.max(27, W - 26)); p.y = clamp(p.y, top, bot); });
+      s.a.x = s.manualA.x; s.a.y = s.manualA.y;
+      s.b.x = s.manualB.x; s.b.y = s.manualB.y;
+      updateSingleStringPitch(s);
+    });
+  }
+  function getActiveString() {
+    ensureStringsInit();
+    selectedStringIndex = clamp(selectedStringIndex, 0, strings.length - 1);
+    return strings[selectedStringIndex];
   }
   function lengthToRawMidi(len) {
     const c = CONFIG.string, l = clamp(len, c.lenMin, c.lenMax);
-    return c.maxMidi - (c.maxMidi - c.minMidi) * (Math.log(l / c.lenMin) / Math.log(c.lenMax / c.lenMin));
+    return c.maxMidi - (c.maxMidi - c.minMidi) * ((l - c.lenMin) / Math.max(1, c.lenMax - c.lenMin));
   }
   function snapMidiToScale(raw, key) {
     if (key === 'free') return raw;
-    const r = Math.round(raw), pcs = (CONFIG.stringScales[key] || CONFIG.stringScales.pentatonic).pcs;
+    const r = Math.round(raw), pcs = (CONFIG.stringScales[key] || CONFIG.stringScales.chromatic).pcs;
     let best = r, bestD = 1e9;
     for (let d = -6; d <= 6; d++) {
       const m = r + d; if (pcs.indexOf(((m % 12) + 12) % 12) === -1) continue;
@@ -1190,46 +1237,82 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
     }
     return best;
   }
-  function updateStringPitch() {
-    const s = stringState;
+  function updateSingleStringPitch(s) {
     s.lengthPx = Math.max(1, Math.hypot(s.b.x - s.a.x, s.b.y - s.a.y));
     s.rawMidi = lengthToRawMidi(s.lengthPx);
     s.midi = snapMidiToScale(s.rawMidi, state.stringScale);
     s.freq = midiToFreq(s.midi); s.nearest = Math.round(s.midi); s.cents = Math.round((s.midi - s.nearest) * 100);
     s.noteName = midiToName(s.nearest);
     s.displayName = (state.stringScale === 'free' && Math.abs(s.cents) >= 5) ? `${s.noteName}${s.cents>0?'+':''}${s.cents}¢` : s.noteName;
-    s.readoutText = `${s.displayName} · ${Math.round(s.lengthPx)}px · ${Math.round(s.freq)} Hz`;
-    s.active = true;
-    if (els.stringReadout) els.stringReadout.textContent = s.readoutText;
+    s.readoutText = `#${s.id} ${s.displayName} · ${Math.round(s.lengthPx)}px · ${Math.round(s.freq)} Hz`;
+  }
+  function updateStringPitch() {
+    strings.forEach(updateSingleStringPitch);
+    const cur = getActiveString();
+    if (els.stringReadout && cur) els.stringReadout.textContent = cur.readoutText;
+  }
+
+  function toggleEndpointPin(s, end, reason = 'tap') {
+    if (!s) return;
+    if (end === 'a') s.pinA = !s.pinA;
+    else s.pinB = !s.pinB;
+    const isPinned = end === 'a' ? s.pinA : s.pinB;
+    const pt = end === 'a' ? s.a : s.b;
+    const label = end.toUpperCase();
+    fx.addRipple(pt.x, pt.y, isPinned ? [255, 210, 120] : [142, 209, 196], 8, 46, 0.45, 2.5);
+    fx.addFloater(`${label} ${isPinned ? '고정됨' : '해제됨'}`, pt.x, pt.y - 36, isPinned ? [255, 224, 150] : [160, 232, 222], 13);
+    liveLog.push(`> ${reason === 'auto' ? 'auto pin' : 'pin'} #${s.id} ${label} ${isPinned ? 'ON' : 'OFF'}`, 'cmd');
+    saveSettings();
   }
 
   function updateStringFromHands(hands, now) {
-    const s = stringState, W = layout.W || window.innerWidth, H = layout.H || window.innerHeight;
-    s.prevT = now; ensureStringManualAnchors();
-    let a = { x: s.manualA.x, y: s.manualA.y };
-    let b = { x: s.manualB.x, y: s.manualB.y };
-    let source = (state.stringPinA && state.stringPinB) ? 'pinned' : 'manual';
+    ensureStringsInit();
+    const W = layout.W || window.innerWidth, H = layout.H || window.innerHeight;
+    const cur = getActiveString();
 
-    // 1) Unpinned endpoint(s): move the closest unpinned endpoint to the index fingertip (pts[8])
-    if (hands.length > 0 && (!state.stringPinA || !state.stringPinB)) {
+    // 1) Auto-pin gesture: quick downward press or curl of index finger (pts[8])
+    if (hands.length > 0 && now - lastAutoPinT > CONFIG.string.autoPinCooldownMs) {
       for (const hand of hands) {
         const idxTip = hand.pts[8];
-        if (!idxTip) continue;
-        const dA = state.stringPinA ? Infinity : Math.hypot(idxTip.x - a.x, idxTip.y - a.y);
-        const dB = state.stringPinB ? Infinity : Math.hypot(idxTip.x - b.x, idxTip.y - b.y);
-        if (dA <= dB && !state.stringPinA) {
-          a.x = idxTip.x; a.y = idxTip.y; s.manualA.x = a.x; s.manualA.y = a.y; source = 'index';
-        } else if (!state.stringPinB) {
-          b.x = idxTip.x; b.y = idxTip.y; s.manualB.x = b.x; s.manualB.y = b.y; source = 'index';
+        const idxFs = fingerStates.get(hand.key + ':index');
+        const idxDCurl = hand.metrics.dCurls[1] || 0;
+        const isPressGesture = idxTip && ((idxDCurl > 1.85) || (idxFs && idxFs.vyRaw > 1.45 && hand.metrics.curls[1] > 0.35));
+        if (isPressGesture) {
+          let bestS = null, bestEnd = 'a', bestD = Infinity;
+          for (const s of strings) {
+            const dA = Math.hypot(idxTip.x - s.a.x, idxTip.y - s.a.y);
+            const dB = Math.hypot(idxTip.x - s.b.x, idxTip.y - s.b.y);
+            if (dA < bestD) { bestD = dA; bestS = s; bestEnd = 'a'; }
+            if (dB < bestD) { bestD = dB; bestS = s; bestEnd = 'b'; }
+          }
+          if (bestS && bestD < 140) {
+            lastAutoPinT = now;
+            toggleEndpointPin(bestS, bestEnd, 'auto');
+            break;
+          }
         }
       }
     }
 
-    s.a.x = a.x; s.a.y = a.y; s.b.x = b.x; s.b.y = b.y; s.source = source;
-    updateStringPitch();
+    // 2) Unpinned endpoint(s) of the active string follow the index fingertip (pts[8])
+    if (hands.length > 0 && cur && (!cur.pinA || !cur.pinB)) {
+      for (const hand of hands) {
+        const idxTip = hand.pts[8];
+        if (!idxTip) continue;
+        const dA = cur.pinA ? Infinity : Math.hypot(idxTip.x - cur.manualA.x, idxTip.y - cur.manualA.y);
+        const dB = cur.pinB ? Infinity : Math.hypot(idxTip.x - cur.manualB.x, idxTip.y - cur.manualB.y);
+        if (dA <= dB && !cur.pinA) {
+          cur.manualA.x = idxTip.x; cur.manualA.y = idxTip.y; cur.a.x = idxTip.x; cur.a.y = idxTip.y;
+        } else if (!cur.pinB) {
+          cur.manualB.x = idxTip.x; cur.manualB.y = idxTip.y; cur.b.x = idxTip.x; cur.b.y = idxTip.y;
+        }
+      }
+      clampAllStringAnchors();
+      updateStringPitch();
+    }
 
-    // 2) Pinned endpoint(s): strum/pluck the string like a guitar when moving a hand across it
-    if (state.stringPinA || state.stringPinB) {
+    // 3) Strum/pluck ANY string when fingertips sweep across it
+    for (const s of strings) {
       for (const hand of hands) {
         for (let fi = 1; fi < CONFIG.fingers.length; fi++) {
           const fsKey = hand.key + ':' + CONFIG.fingers[fi].id;
@@ -1242,7 +1325,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
           if (now - s.lastPluckT < CONFIG.string.pluckCooldownMs) break;
           if (now - (s.lastFingerFlick[fsKey] || -1e9) < 160) continue;
           s.lastFingerFlick[fsKey] = now;
-          playStringPluck({ velocity: clamp(0.32 + (speedPx / 3200) * 0.68, 0.3, 1), speed: speedPx, logKind: 'flick', time: now });
+          playStringPluck({ string: s, velocity: clamp(0.32 + (speedPx / 3200) * 0.68, 0.3, 1), speed: speedPx, time: now });
           break;
         }
       }
@@ -1251,67 +1334,108 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
 
   function playStringPluck(opts = {}) {
     const now = opts.time ?? nowMs();
-    if (now - stringState.lastPluckT < CONFIG.string.pluckCooldownMs) return null;
-    updateStringPitch();
+    const s = opts.string || getActiveString();
+    if (!s || now - s.lastPluckT < CONFIG.string.pluckCooldownMs) return null;
+    updateSingleStringPitch(s);
     const vel = clamp(opts.velocity ?? 0.8, 0.1, 1);
-    const voice = stringNoteOn({ midi: stringState.midi, velocity: vel, timbre: state.stringTimbre });
-    stringState.amp = clamp(0.42 + 0.58 * vel, 0, 1); stringState.phase = 0; stringState.lastPluckT = now; stringState.plucks++;
-    const mx = (stringState.a.x + stringState.b.x) / 2, my = (stringState.a.y + stringState.b.y) / 2;
+    const voice = stringNoteOn({ midi: s.midi, velocity: vel, timbre: state.stringTimbre });
+    s.amp = clamp(0.42 + 0.58 * vel, 0, 1); s.phase = 0; s.lastPluckT = now;
+    const mx = (s.a.x + s.b.x) / 2, my = (s.a.y + s.b.y) / 2;
     const col = (CONFIG.stringTimbres[state.stringTimbre] || CONFIG.stringTimbres.nylon).color;
     fx.addRipple(mx, my, col, 8, 42 + 74 * vel, 0.5, 2.2);
     fx.spawnParticles(mx, my, [244, 220, 168], Math.round(12 + 14 * vel), 50, 220);
-    fx.addFloater(stringState.noteName, mx, my - 30, CONFIG.colors.ivory, 14);
-    if (els.monLast) els.monLast.textContent = stringState.displayName;
+    fx.addFloater(s.noteName, mx, my - 30, CONFIG.colors.ivory, 14);
+    if (els.monLast) els.monLast.textContent = s.displayName;
     if (els.stageHint) els.stageHint.classList.add('is-dismissed');
-    liveLog.push(`> pluck ${stringState.displayName}  ${Math.round(stringState.freq)}Hz`, 'hot', now);
-    if (recorder.state === 'recording') recorder.capture({ type: 'string', midi: stringState.midi, timbre: state.stringTimbre, velocity: vel });
+    liveLog.push(`> pluck #${s.id} ${s.displayName}  ${Math.round(s.freq)}Hz`, 'hot');
+    if (recorder.state === 'recording') recorder.capture({ type: 'string', midi: s.midi, timbre: state.stringTimbre, velocity: vel });
     return voice;
   }
 
   /* ---------- Live Tracking Log ---------- */
-  const liveLog = {
-    lines: [],
-    push(text, kind = 'status') {
-      this.lines.push({ text: String(text), kind });
-      if (this.lines.length > 28) this.lines.shift();
-      const box = els.liveLogLines;
-      if (box) {
-        const div = document.createElement('div'); div.className = 'll-line ' + kind; div.textContent = text;
-        box.appendChild(div); while (box.children.length > 28) box.removeChild(box.firstChild); box.scrollTop = box.scrollHeight;
-      }
-    }
-  };
-
-  /* ---------- Touch / Mouse String Interaction ---------- */
+  /* ---------- Touch / Mouse String Interaction (Double-tap pins without changing length) ---------- */
   function bindStringTouch() {
     const el = els.stringTouch; if (!el) return;
     el.addEventListener('pointerdown', (e) => {
       if (state.mode !== 'string') return;
-      ensureAudio(); ensureStringManualAnchors();
-      const x = e.clientX, y = e.clientY, s = stringState;
-      const dA = state.stringPinA ? Infinity : Math.hypot(x - s.manualA.x, y - s.manualA.y);
-      const dB = state.stringPinB ? Infinity : Math.hypot(x - s.manualB.x, y - s.manualB.y);
-      let kind = 'pluck';
-      if (dA <= 42 && dA <= dB) kind = 'a';
-      else if (dB <= 42) kind = 'b';
-      stringPointers.set(e.pointerId, { kind, lastX: x, lastY: y, lastT: nowMs(), plucked: false });
+      ensureAudio(); ensureStringsInit();
+      const x = e.clientX, y = e.clientY, now = nowMs();
+
+      // Hit-test endpoints across all strings
+      let hitIdx = -1, hitEnd = null, bestD = 44;
+      strings.forEach((s, i) => {
+        const dA = Math.hypot(x - s.manualA.x, y - s.manualA.y);
+        const dB = Math.hypot(x - s.manualB.x, y - s.manualB.y);
+        if (dA < bestD) { bestD = dA; hitIdx = i; hitEnd = 'a'; }
+        if (dB < bestD) { bestD = dB; hitIdx = i; hitEnd = 'b'; }
+      });
+
+      if (hitIdx !== -1 && hitEnd) {
+        selectedStringIndex = hitIdx;
+        const s = strings[hitIdx];
+        // Check for double-click / double-tap -> toggle pin WITHOUT changing length
+        if (lastTapInfo.stringIdx === hitIdx && lastTapInfo.end === hitEnd && (now - lastTapInfo.t) <= CONFIG.string.doubleTapMs) {
+          lastTapInfo.t = -1e9;
+          toggleEndpointPin(s, hitEnd, 'tap');
+          updateStringButtons();
+          return;
+        }
+        lastTapInfo.stringIdx = hitIdx; lastTapInfo.end = hitEnd; lastTapInfo.t = now;
+        stringPointers.set(e.pointerId, { kind: 'endpoint', stringIdx: hitIdx, end: hitEnd, startX: x, startY: y, lastX: x, lastY: y, lastT: now, dragging: false });
+        updateStringButtons();
+        try { el.setPointerCapture(e.pointerId); } catch (err) {}
+        return;
+      }
+
+      // Hit-test string body to select & pluck/swipe
+      let bodyIdx = -1, bestSeg = 44;
+      strings.forEach((s, i) => {
+        const d = distPointSegment(x, y, s.a, s.b);
+        if (d < bestSeg) { bestSeg = d; bodyIdx = i; }
+      });
+      if (bodyIdx !== -1) selectedStringIndex = bodyIdx;
+      stringPointers.set(e.pointerId, { kind: 'pluck', stringIdx: bodyIdx, lastX: x, lastY: y, lastT: now, plucked: new Set() });
+      updateStringButtons();
       try { el.setPointerCapture(e.pointerId); } catch (err) {}
     });
+
     el.addEventListener('pointermove', (e) => {
       const rec = stringPointers.get(e.pointerId); if (!rec || state.mode !== 'string') return;
-      const x = e.clientX, y = e.clientY, now = nowMs(), s = stringState;
+      const x = e.clientX, y = e.clientY, now = nowMs();
       const speed = Math.hypot(x - rec.lastX, y - rec.lastY) / Math.max(0.004, (now - rec.lastT) / 1000);
       rec.lastX = x; rec.lastY = y; rec.lastT = now;
-      if (rec.kind === 'a' && !state.stringPinA) { s.manualA.x = x; s.manualA.y = y; clampStringManualAnchors(); s.a = { ...s.manualA }; updateStringPitch(); }
-      else if (rec.kind === 'b' && !state.stringPinB) { s.manualB.x = x; s.manualB.y = y; clampStringManualAnchors(); s.b = { ...s.manualB }; updateStringPitch(); }
-      else if (rec.kind === 'pluck' && !rec.plucked && speed > 220 && distPointSegment(x, y, s.a, s.b) <= 44) {
-        rec.plucked = true; playStringPluck({ velocity: clamp(0.35 + speed / 3000, 0.35, 1), speed });
+
+      if (rec.kind === 'endpoint') {
+        const s = strings[rec.stringIdx]; if (!s) return;
+        const isPinned = rec.end === 'a' ? s.pinA : s.pinB;
+        if (isPinned) return;
+        // Only start changing string length when pointer is held & dragged past threshold
+        if (!rec.dragging) {
+          if (Math.hypot(x - rec.startX, y - rec.startY) < CONFIG.string.dragStartPx) return;
+          rec.dragging = true;
+        }
+        if (rec.end === 'a') { s.manualA.x = x; s.manualA.y = y; }
+        else { s.manualB.x = x; s.manualB.y = y; }
+        clampAllStringAnchors();
+        updateStringPitch();
+      } else if (rec.kind === 'pluck' && speed > 200) {
+        strings.forEach((s, i) => {
+          if (rec.plucked.has(i)) return;
+          if (distPointSegment(x, y, s.a, s.b) <= 44) {
+            rec.plucked.add(i);
+            selectedStringIndex = i;
+            playStringPluck({ string: s, velocity: clamp(0.35 + speed / 3000, 0.35, 1), speed });
+          }
+        });
       }
     });
+
     el.addEventListener('pointerup', (e) => {
       const rec = stringPointers.get(e.pointerId); if (!rec) return;
       stringPointers.delete(e.pointerId);
-      if (rec.kind === 'pluck' && !rec.plucked) playStringPluck({ velocity: 0.78 });
+      if (rec.kind === 'pluck' && rec.plucked.size === 0 && rec.stringIdx !== -1) {
+        playStringPluck({ string: strings[rec.stringIdx], velocity: 0.78 });
+      }
     });
   }
 
@@ -1373,39 +1497,29 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
     ctx.clearRect(0, 0, W, H);
     fx.update(dt); fx.draw(ctx);
 
-    if (state.mode === 'string' && stringState.active) {
-      const s = stringState;
-      if (s.amp > 0.001) { s.phase += dt * TAU * (2.6 + 4 * s.amp); s.amp *= Math.exp(-dt * 3.1); } else s.amp = 0;
-      const dx = s.b.x - s.a.x, dy = s.b.y - s.a.y, len = Math.max(1, Math.hypot(dx, dy));
-      let nx = -dy / len, ny = dx / len; if (ny < 0) { nx = -nx; ny = -ny; }
+    if (state.mode === 'string' && strings.length > 0) {
       const col = (CONFIG.stringTimbres[state.stringTimbre] || CONFIG.stringTimbres.nylon).color;
-      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
-      const drawWave = (width, style) => {
-        ctx.beginPath();
-        for (let i = 0; i <= 48; i++) {
-          const t = i / 48, env = Math.sin(Math.PI * t);
-          const disp = 8 * env * (1 - 0.6 * s.amp) + s.amp * 44 * env * Math.sin(s.phase);
-          const px = s.a.x + dx * t + nx * disp, py = s.a.y + dy * t + ny * disp;
-          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-        }
-        ctx.strokeStyle = style; ctx.lineWidth = width; ctx.stroke();
-      };
-      drawWave(16 + 10 * s.amp, rgba(col, 0.14));
-      drawWave(3 + s.amp, 'rgba(255,246,228,0.92)');
-      ctx.restore();
-      drawStringAnchor(ctx, s.a.x, s.a.y, col, 'A', state.stringPinA);
-      drawStringAnchor(ctx, s.b.x, s.b.y, col, 'B', state.stringPinB);
-    }
-
-    if (tracker.hands.length && state.skeleton) {
-      tracker.hands.forEach(h => {
-        const classic = state.skeletonStyle === 'classic';
-        ctx.strokeStyle = classic ? 'rgba(228,54,62,0.9)' : rgba(h.label === 'Left' ? CONFIG.colors.left : CONFIG.colors.right, 0.5);
-        ctx.lineWidth = 2.6; ctx.beginPath();
-        CONFIG.handConnections.forEach(([a, b]) => { ctx.moveTo(h.pts[a].x, h.pts[a].y); ctx.lineTo(h.pts[b].x, h.pts[b].y); });
-        ctx.stroke();
-        ctx.fillStyle = classic ? 'rgba(136,240,92,0.95)' : '#fff';
-        h.pts.forEach((p, i) => { ctx.beginPath(); ctx.arc(p.x, p.y, i === 8 ? 6 : 3.2, 0, TAU); ctx.fill(); });
+      strings.forEach((s, idx) => {
+        const isSel = idx === selectedStringIndex;
+        if (s.amp > 0.001) { s.phase += dt * TAU * (2.6 + 4 * s.amp); s.amp *= Math.exp(-dt * 3.1); } else s.amp = 0;
+        const dx = s.b.x - s.a.x, dy = s.b.y - s.a.y, len = Math.max(1, Math.hypot(dx, dy));
+        let nx = -dy / len, ny = dx / len; if (ny < 0) { nx = -nx; ny = -ny; }
+        ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+        const drawWave = (width, style) => {
+          ctx.beginPath();
+          for (let i = 0; i <= 48; i++) {
+            const t = i / 48, env = Math.sin(Math.PI * t);
+            const disp = 8 * env * (1 - 0.6 * s.amp) + s.amp * 44 * env * Math.sin(s.phase);
+            const px = s.a.x + dx * t + nx * disp, py = s.a.y + dy * t + ny * disp;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.strokeStyle = style; ctx.lineWidth = width; ctx.stroke();
+        };
+        drawWave((isSel ? 18 : 11) + 10 * s.amp, rgba(col, isSel ? 0.2 : 0.1));
+        drawWave((isSel ? 3.4 : 2.2) + s.amp, isSel ? 'rgba(255,248,232,0.96)' : 'rgba(255,246,228,0.68)');
+        ctx.restore();
+        drawStringAnchor(ctx, s.a.x, s.a.y, col, 'A', s.pinA);
+        drawStringAnchor(ctx, s.b.x, s.b.y, col, 'B', s.pinB);
       });
     }
   }
@@ -1461,8 +1575,9 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
 
   /* ---------- UI Helpers ---------- */
   function updateStringButtons() {
-    if (els.pinABtn) els.pinABtn.setAttribute('aria-pressed', state.stringPinA ? 'true' : 'false');
-    if (els.pinBBtn) els.pinBBtn.setAttribute('aria-pressed', state.stringPinB ? 'true' : 'false');
+    if (els.removeStringBtn) els.removeStringBtn.disabled = strings.length <= 1;
+    const cur = strings[selectedStringIndex];
+    if (els.stringReadout && cur) els.stringReadout.textContent = cur.readoutText;
     $$('.scale-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.scale === state.stringScale ? 'true' : 'false'));
     $$('.playmode-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.playmode === state.stringPlayMode ? 'true' : 'false'));
     $$('.timbre-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.timbre === state.stringTimbre ? 'true' : 'false'));
@@ -1471,6 +1586,20 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
     if (els.liveLogBtn) els.liveLogBtn.setAttribute('aria-pressed', state.liveLog ? 'true' : 'false');
     if (els.liveLogSwitch) els.liveLogSwitch.setAttribute('aria-checked', state.liveLog ? 'true' : 'false');
     if (els.liveLog) els.liveLog.hidden = !(state.mode === 'string' && state.liveLog);
+  }
+  function addString() {
+    const ratio = clamp(0.30 + ((strings.length % 4) * 0.12), 0.24, 0.72);
+    strings.push(createStringObj(ratio, true, true));
+    selectedStringIndex = strings.length - 1;
+    updateStringPitch(); updateStringButtons();
+    liveLog.push(`> add string #${strings[selectedStringIndex].id} (total ${strings.length})`, 'cmd');
+  }
+  function removeSelectedString() {
+    if (strings.length <= 1) return;
+    const removed = strings.splice(selectedStringIndex, 1)[0];
+    selectedStringIndex = Math.max(0, selectedStringIndex - 1);
+    updateStringPitch(); updateStringButtons();
+    liveLog.push(`> remove string #${removed.id} (total ${strings.length})`, 'cmd');
   }
   function toggleStringPin(which) {
     if (which === 'a') state.stringPinA = !state.stringPinA;
@@ -1497,13 +1626,11 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
     if (!els.notice) return; els.noticeTitle.textContent = title; els.noticeMsg.textContent = msg; els.notice.dataset.kind = kind; els.notice.hidden = false;
   }
   function saveSettings() {
-    try { localStorage.setItem(CONFIG.storageKey, JSON.stringify({ mode: state.mode, stringPinA: state.stringPinA, stringPinB: state.stringPinB, stringScale: state.stringScale, stringPlayMode: state.stringPlayMode, stringTimbre: state.stringTimbre, skeletonStyle: state.skeletonStyle, liveLog: state.liveLog, bpm: state.bpm, masterVolume: state.masterVolume })); } catch (e) {}
+    try { localStorage.setItem(CONFIG.storageKey, JSON.stringify({ mode: state.mode, stringScale: state.stringScale, stringPlayMode: state.stringPlayMode, stringTimbre: state.stringTimbre, skeletonStyle: state.skeletonStyle, liveLog: state.liveLog, bpm: state.bpm, masterVolume: state.masterVolume })); } catch (e) {}
   }
   function loadSettings() {
     try {
       const d = JSON.parse(localStorage.getItem(CONFIG.storageKey) || 'null'); if (!d) return;
-      if (typeof d.stringPinA === 'boolean') state.stringPinA = d.stringPinA;
-      if (typeof d.stringPinB === 'boolean') state.stringPinB = d.stringPinB;
       if (d.stringScale) state.stringScale = d.stringScale;
       if (d.stringPlayMode) state.stringPlayMode = d.stringPlayMode;
       if (d.stringTimbre) state.stringTimbre = d.stringTimbre;
@@ -1543,8 +1670,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
     els.canvas.getContext('2d').setTransform(layout.dpr, 0, 0, layout.dpr, 0, 0);
     layout.hudH = els.hud.offsetHeight || 110;
     document.documentElement.style.setProperty('--hud-h', layout.hudH + 'px');
-    computeViewMap(); ensureStringManualAnchors();
-    stringState.a = { ...stringState.manualA }; stringState.b = { ...stringState.manualB };
+    computeViewMap(); ensureStringsInit(); clampAllStringAnchors();
     updateStringPitch();
   }
 
@@ -1573,8 +1699,8 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
     els.tabString.addEventListener('click', () => setMode('string'));
     els.tabPiano.addEventListener('click', () => setMode('piano'));
     els.tabDrums.addEventListener('click', () => setMode('drums'));
-    els.pinABtn.addEventListener('click', () => toggleStringPin('a'));
-    els.pinBBtn.addEventListener('click', () => toggleStringPin('b'));
+    els.addStringBtn.addEventListener('click', addString);
+    els.removeStringBtn.addEventListener('click', removeSelectedString);
     $$('.scale-btn').forEach(b => b.addEventListener('click', () => { state.stringScale = b.dataset.scale; updateStringPitch(); updateStringButtons(); saveSettings(); }));
     $$('.playmode-btn').forEach(b => b.addEventListener('click', () => { state.stringPlayMode = b.dataset.playmode; updateStringButtons(); saveSettings(); }));
     $$('.timbre-btn').forEach(b => b.addEventListener('click', () => { state.stringTimbre = b.dataset.timbre; updateStringButtons(); saveSettings(); }));
@@ -1602,7 +1728,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18p
     window.addEventListener('keydown', (e) => { if (state.mode === 'string' && e.code === 'Space') { e.preventDefault(); ensureAudio(); playStringPluck({ velocity: 0.85 }); } });
     window.addEventListener('resize', refreshLayout);
     updateStringButtons(); refreshLayout();
-    window.AerialQA = { state, stringState, toggleStringPin, playStringPluck, processHandFrame };
+    window.AerialQA = { state, strings, addString, removeSelectedString, toggleEndpointPin, playStringPluck, processHandFrame };
     requestAnimationFrame(loop);
   }
 
